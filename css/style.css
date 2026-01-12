@@ -205,6 +205,10 @@ input:focus-visible {
     color: var(--accent);
 }
 
+.header-nav a:focus-visible {
+    color: var(--accent);
+}
+
 .header-nav a::after {
     content: "";
     position: absolute;
@@ -217,6 +221,7 @@ input:focus-visible {
 }
 
 .header-nav a:hover::after,
+.header-nav a:focus-visible::after,
 .header-nav a.active::after {
     width: 100%;
 }
@@ -233,14 +238,15 @@ input:focus-visible {
     color: var(--text-main);
     font-weight: 600;
     font-size: 16px;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
 }
 
-.header-call-btn:hover {
+.header-call-btn:hover,
+.header-call-btn:focus-visible {
     background: var(--accent);
     transform: translateY(-1px);
 }
@@ -354,7 +360,7 @@ input:focus-visible {
     text-align: center;
     border-radius: var(--radius-lg);
     border: 1px solid var(--accent-dark);
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .adv-card:hover {
@@ -413,12 +419,13 @@ input:focus-visible {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .service-card:hover {
     background: var(--accent-dark);
     transform: translateY(-4px);
+    box-shadow: 0 16px 26px rgba(4, 12, 26, 0.28);
 }
 
 .service-card h3 {
@@ -441,12 +448,13 @@ input:focus-visible {
     color: var(--text-main);
     font-weight: 600;
     text-decoration: none;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base);
     font-size: 18px;
     text-align: center;
 }
 
-.service-btn:hover {
+.service-btn:hover,
+.service-btn:focus-visible {
     background: var(--accent);
     transform: translateY(-1px);
 }
@@ -495,7 +503,7 @@ input:focus-visible {
     font-weight: 700;
     color: var(--text-main);
     text-align: center;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base);
 }
 
 .category-box:hover {
@@ -526,7 +534,7 @@ input:focus-visible {
     border-radius: var(--radius-lg);
     border: 1px solid var(--accent-dark);
     text-align: center;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base);
 }
 
 .product-card:hover {
@@ -591,7 +599,7 @@ input:focus-visible {
     color: var(--accent);
     text-decoration: none;
     font-size: 22px;
-    transition: var(--transition-base);
+    transition: color var(--transition-base);
 }
 
 .contact-phones a:hover {
@@ -694,13 +702,14 @@ input:focus-visible {
     color: var(--text-main);
     font-weight: 700;
     font-size: 18px;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base);
     display:inline-flex;
     align-items:center;
     justify-content:center;
     min-height: 48px;
 }
-.btn-primary:hover{
+.btn-primary:hover,
+.btn-primary:focus-visible{
     background: var(--accent);
     transform: translateY(-1px);
 }
@@ -713,13 +722,14 @@ input:focus-visible {
     background: rgba(15,36,80,.35);
     font-weight: 700;
     font-size: 18px;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
     display:inline-flex;
     align-items:center;
     justify-content:center;
     min-height: 48px;
 }
-.btn-ghost:hover{
+.btn-ghost:hover,
+.btn-ghost:focus-visible{
     color: var(--text-main);
     background: rgba(79,163,255,.18);
     border-color: var(--accent);
@@ -860,6 +870,10 @@ input:focus-visible {
     background: rgba(255, 255, 255, 0.03);
 }
 
+#catalog-root tbody tr {
+    transition: background-color var(--transition-base);
+}
+
 #catalog-root tbody tr:hover {
     background: rgba(79, 163, 255, 0.12);
 }
@@ -887,21 +901,36 @@ input:focus-visible {
     border-color: rgba(241, 196, 15, 0.35);
 }
 
-.section-reveal {
+.reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(14px);
+    transition: opacity 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: opacity, transform;
 }
 
-.section-reveal.is-visible {
+.reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-.hero .hero-inner > * {
-    opacity: 0;
+.reveal--fade {
+    transform: none;
+}
+
+.reveal--up {
     transform: translateY(16px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal--scale {
+    transform: scale(0.98);
+}
+
+.hero.reveal .hero-inner > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.24s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .hero.is-visible .hero-inner > * {
@@ -909,10 +938,10 @@ input:focus-visible {
     transform: translateY(0);
 }
 
-.hero.is-visible .hero-inner > *:nth-child(2) { transition-delay: 0.08s; }
-.hero.is-visible .hero-inner > *:nth-child(3) { transition-delay: 0.16s; }
-.hero.is-visible .hero-inner > *:nth-child(4) { transition-delay: 0.24s; }
-.hero.is-visible .hero-inner > *:nth-child(5) { transition-delay: 0.32s; }
+.hero.is-visible .hero-inner > *:nth-child(2) { transition-delay: 0.06s; }
+.hero.is-visible .hero-inner > *:nth-child(3) { transition-delay: 0.12s; }
+.hero.is-visible .hero-inner > *:nth-child(4) { transition-delay: 0.18s; }
+.hero.is-visible .hero-inner > *:nth-child(5) { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
     * {
