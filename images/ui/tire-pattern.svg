@@ -1,0 +1,12 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" fill="#0B0F14"/>
+  <g opacity="0.45" stroke="#1C2433" stroke-width="2">
+    <circle cx="120" cy="120" r="60"/>
+    <circle cx="120" cy="120" r="90"/>
+    <path d="M120 30V210"/>
+    <path d="M30 120H210"/>
+    <path d="M60 60L180 180"/>
+    <path d="M60 180L180 60"/>
+  </g>
+  <circle cx="120" cy="120" r="8" fill="#FF7A2F" opacity="0.5"/>
+</svg>
