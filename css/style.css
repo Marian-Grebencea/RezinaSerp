@@ -3,17 +3,18 @@
    ===================================================== */
 
 :root {
-    --bg-main: #0A1630;
-    --bg-surface: #0F2450;
-    --accent: #4FA3FF;
-    --accent-dark: #1A4FA3;
-    --text-main: #FFFFFF;
-    --text-muted: #D4E0FF;
+    --bg-main: #0B0F14;
+    --bg-surface: #121826;
+    --accent: #FF7A2F;
+    --accent-dark: #D45D1D;
+    --text-main: #F5F7FF;
+    --text-muted: #B8C2D6;
     --section-space: 80px;
     --section-space-sm: 64px;
     --radius-lg: 14px;
     --radius-md: 10px;
     --transition-base: 0.25s ease;
+    --shadow-soft: 0 18px 32px rgba(6, 10, 18, 0.45);
 }
 
 *,
@@ -34,7 +35,7 @@ body {
     padding: 0;
 
     font-size: 17px;
-    line-height: 1.65;
+    line-height: 1.7;
     letter-spacing: 0.2px;
 
     -webkit-font-smoothing: antialiased;
@@ -46,6 +47,7 @@ h2,
 h3,
 h4 {
     line-height: 1.12;
+    letter-spacing: 0.3px;
 }
 
 p {
@@ -59,7 +61,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-    outline: 2px solid rgba(79, 163, 255, 0.8);
+    outline: 2px solid rgba(255, 122, 47, 0.7);
     outline-offset: 3px;
 }
 
@@ -146,13 +148,14 @@ input:focus-visible {
 
 .main-header {
     width: 100%;
-    background: var(--bg-surface);
+    background: rgba(18, 24, 38, 0.92);
     padding: 22px 0;
-    border-bottom: 1px solid var(--accent-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     position: sticky;
     top: 0;
     z-index: 1000;
     transition: background var(--transition-base), box-shadow var(--transition-base), padding var(--transition-base);
+    backdrop-filter: blur(10px);
 }
 
 .main-header.is-sticky {
@@ -231,14 +234,15 @@ input:focus-visible {
 }
 
 .header-call-btn {
-    background: var(--accent-dark);
+    background: linear-gradient(135deg, #FF8A3D, #D45D1D);
     padding: 12px 22px;
     border-radius: var(--radius-md);
     text-decoration: none;
     color: var(--text-main);
     font-weight: 600;
     font-size: 16px;
-    transition: background-color var(--transition-base), transform var(--transition-base);
+    box-shadow: 0 10px 18px rgba(212, 93, 29, 0.3);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -247,8 +251,9 @@ input:focus-visible {
 
 .header-call-btn:hover,
 .header-call-btn:focus-visible {
-    background: var(--accent);
+    background: linear-gradient(135deg, #FF9A57, #FF7A2F);
     transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(212, 93, 29, 0.45);
 }
 
 /* BURGER */
@@ -355,18 +360,26 @@ input:focus-visible {
 }
 
 .adv-card {
-    background: var(--bg-surface);
+    background: rgba(18, 24, 38, 0.75);
     padding: 40px 28px;
     text-align: center;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--accent-dark);
-    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
 .adv-card:hover {
-    background: var(--accent-dark);
+    background: rgba(20, 28, 44, 0.9);
     transform: translateY(-4px);
-    box-shadow: 0 18px 30px rgba(4, 12, 26, 0.35);
+    box-shadow: 0 22px 36px rgba(6, 10, 18, 0.55);
+    border-color: rgba(255, 122, 47, 0.35);
+}
+
+.adv-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 18px;
 }
 
 .adv-card h3 {
@@ -412,20 +425,22 @@ input:focus-visible {
 }
 
 .service-card {
-    background: var(--bg-surface);
+    background: rgba(18, 24, 38, 0.75);
     padding: 40px 28px;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--accent-dark);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
 .service-card:hover {
-    background: var(--accent-dark);
+    background: rgba(20, 28, 44, 0.9);
     transform: translateY(-4px);
-    box-shadow: 0 16px 26px rgba(4, 12, 26, 0.28);
+    box-shadow: 0 20px 34px rgba(6, 10, 18, 0.45);
+    border-color: rgba(255, 122, 47, 0.35);
 }
 
 .service-card h3 {
@@ -442,21 +457,23 @@ input:focus-visible {
 /* Button */
 .service-btn {
     display: inline-block;
-    background: var(--accent-dark);
+    background: linear-gradient(135deg, #FF8A3D, #D45D1D);
     padding: 14px 22px;
     border-radius: var(--radius-md);
     color: var(--text-main);
     font-weight: 600;
     text-decoration: none;
-    transition: background-color var(--transition-base), transform var(--transition-base);
+    box-shadow: 0 12px 20px rgba(212, 93, 29, 0.3);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
     font-size: 18px;
     text-align: center;
 }
 
 .service-btn:hover,
 .service-btn:focus-visible {
-    background: var(--accent);
+    background: linear-gradient(135deg, #FF9A57, #FF7A2F);
     transform: translateY(-1px);
+    box-shadow: 0 16px 26px rgba(212, 93, 29, 0.4);
 }
 
 /* =====================================================
@@ -495,20 +512,23 @@ input:focus-visible {
 }
 
 .category-box {
-    background: var(--bg-surface);
+    background: rgba(18, 24, 38, 0.75);
     padding: 50px 20px;
-    border: 1px solid var(--accent-dark);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: var(--radius-lg);
     font-size: 28px;
     font-weight: 700;
     color: var(--text-main);
     text-align: center;
-    transition: background-color var(--transition-base), transform var(--transition-base);
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--transition-base), transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .category-box:hover {
-    background: var(--accent-dark);
+    background: rgba(20, 28, 44, 0.9);
     transform: translateY(-4px);
+    border-color: rgba(255, 122, 47, 0.35);
+    box-shadow: 0 20px 34px rgba(6, 10, 18, 0.45);
 }
 
 /* =====================================================
@@ -529,17 +549,20 @@ input:focus-visible {
 }
 
 .product-card {
-    background: var(--bg-surface);
+    background: rgba(18, 24, 38, 0.75);
     padding: 40px 28px;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--accent-dark);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     text-align: center;
-    transition: background-color var(--transition-base), transform var(--transition-base);
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--transition-base), transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .product-card:hover {
-    background: var(--accent-dark);
+    background: rgba(20, 28, 44, 0.9);
     transform: translateY(-4px);
+    border-color: rgba(255, 122, 47, 0.35);
+    box-shadow: 0 20px 34px rgba(6, 10, 18, 0.45);
 }
 
 .product-card img {
@@ -573,7 +596,7 @@ input:focus-visible {
 
 .contacts {
     width: 100%;
-    background: var(--bg-surface);
+    background: linear-gradient(180deg, rgba(18, 24, 38, 0.98), rgba(11, 15, 20, 0.98));
     padding: var(--section-space) 0;
 }
 
@@ -593,6 +616,25 @@ input:focus-visible {
 .contacts-info {
     font-size: 20px;
     color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(18, 24, 38, 0.6);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.contact-icon {
+    width: 34px;
+    height: 34px;
 }
 
 .contact-phones a {
@@ -657,9 +699,9 @@ input:focus-visible {
     width:100%;
     padding: 100px 0 80px;
     background:
-        linear-gradient(180deg, rgba(10,22,48,.10) 0%, rgba(10,22,48,.85) 55%, #0A1630 100%),
-        url("../images/hero.jpg") center/cover no-repeat;
-    border-bottom: 1px solid var(--accent-dark);
+        linear-gradient(120deg, rgba(11,15,20,0.45) 0%, rgba(11,15,20,0.9) 55%, #0B0F14 100%),
+        url("../images/hero/hero-main.jpg") center/cover no-repeat;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .hero-inner{
     width: min(1200px, 92%);
@@ -669,8 +711,8 @@ input:focus-visible {
     display:inline-block;
     padding: 8px 14px;
     border-radius: 999px;
-    background: rgba(15,36,80,.75);
-    border: 1px solid var(--accent-dark);
+    background: rgba(18, 24, 38, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     color: var(--text-muted);
     font-size: 16px;
     letter-spacing: .3px;
@@ -681,12 +723,14 @@ input:focus-visible {
     line-height: 1.05;
     margin: 0 0 14px;
     text-transform: uppercase;
+    text-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
 }
 .hero-subtitle{
     font-size: 20px;
     color: var(--text-muted);
     max-width: 720px;
     margin: 0 0 26px;
+    text-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 .hero-actions{
     display:flex;
@@ -695,14 +739,15 @@ input:focus-visible {
     margin-bottom: 28px;
 }
 .btn-primary{
-    background: var(--accent-dark);
+    background: linear-gradient(135deg, #FF8A3D, #D45D1D);
     padding: 14px 24px;
     border-radius: var(--radius-md);
     text-decoration: none;
     color: var(--text-main);
     font-weight: 700;
     font-size: 18px;
-    transition: background-color var(--transition-base), transform var(--transition-base);
+    box-shadow: 0 16px 26px rgba(212, 93, 29, 0.35);
+    transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -710,16 +755,17 @@ input:focus-visible {
 }
 .btn-primary:hover,
 .btn-primary:focus-visible{
-    background: var(--accent);
+    background: linear-gradient(135deg, #FF9A57, #FF7A2F);
     transform: translateY(-1px);
+    box-shadow: 0 18px 30px rgba(212, 93, 29, 0.45);
 }
 .btn-ghost{
     padding: 14px 24px;
     border-radius: var(--radius-md);
     text-decoration: none;
     color: var(--text-muted);
-    border: 1px solid var(--accent-dark);
-    background: rgba(15,36,80,.35);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 24, 38, 0.35);
     font-weight: 700;
     font-size: 18px;
     transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
@@ -731,7 +777,7 @@ input:focus-visible {
 .btn-ghost:hover,
 .btn-ghost:focus-visible{
     color: var(--text-main);
-    background: rgba(79,163,255,.18);
+    background: rgba(255, 122, 47, 0.12);
     border-color: var(--accent);
     transform: translateY(-1px);
 }
@@ -748,8 +794,8 @@ input:focus-visible {
     gap: 12px;
     padding: 14px 16px;
     border-radius: var(--radius-lg);
-    background: rgba(15,36,80,.55);
-    border: 1px solid var(--accent-dark);
+    background: rgba(18, 24, 38, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     color: var(--text-main);
     font-size: 18px;
 }
@@ -801,7 +847,12 @@ input:focus-visible {
     .product-card img{ height: 220px; }
 }
 
-.catalog-db { padding: 20px 0 10px; }
+.catalog-db {
+    padding: 20px 0 10px;
+    background:
+        linear-gradient(180deg, rgba(11, 15, 20, 0.85), rgba(11, 15, 20, 0.95)),
+        url("../images/ui/tire-pattern.svg") center/240px repeat;
+}
 .catalog-db-inner { width: min(1200px, 92%); margin: 0 auto; }
 
 .catalog-search {
@@ -839,8 +890,8 @@ input:focus-visible {
 
 #catalog-root {
     border-radius: 16px;
-    border: 1px solid var(--accent-dark);
-    background: rgba(15, 36, 80, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(18, 24, 38, 0.65);
     overflow-x: auto;
 }
 
@@ -860,7 +911,7 @@ input:focus-visible {
 }
 
 #catalog-root thead th {
-    background: rgba(15, 36, 80, 0.9);
+    background: rgba(18, 24, 38, 0.92);
     text-transform: uppercase;
     letter-spacing: 0.4px;
     font-size: 14px;
@@ -875,7 +926,7 @@ input:focus-visible {
 }
 
 #catalog-root tbody tr:hover {
-    background: rgba(79, 163, 255, 0.12);
+    background: rgba(255, 122, 47, 0.08);
 }
 
 .status-badge {
@@ -964,6 +1015,7 @@ input:focus-visible {
 
     .hero {
         padding: 90px 0 70px;
+        background-position: 60% center;
     }
 }
 
@@ -1003,5 +1055,10 @@ input:focus-visible {
     .header-call-btn {
         padding: 10px 16px;
         font-size: 15px;
+    }
+
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
     }
 }
