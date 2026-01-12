@@ -2,7 +2,6 @@
 const burger = document.getElementById('headerBurger');
 const menu = document.getElementById('headerMobileMenu');
 const header = document.querySelector('.main-header');
-const hero = document.querySelector('.hero');
 
 if (burger && menu) {
   burger.addEventListener('click', () => {
@@ -27,30 +26,6 @@ if (header) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-if (hero) {
-  requestAnimationFrame(() => hero.classList.add('is-visible'));
-}
-
-const sections = Array.from(document.querySelectorAll('section')).filter(
-  (section) => !section.classList.contains('hero')
-);
-
-sections.forEach((section) => section.classList.add('section-reveal'));
-
-if (sections.length) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        }
-      });
-    },
-    { rootMargin: '0px 0px -20% 0px', threshold: 0.12 }
-  );
-
-  sections.forEach((section) => revealObserver.observe(section));
-}
 
 const navLinks = Array.from(document.querySelectorAll('.header-nav a'));
 const navTargets = navLinks
